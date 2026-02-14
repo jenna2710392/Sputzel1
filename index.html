@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Für meinen Sputzel ❤️</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #ffe6f0;
+    margin: 0;
+    padding: 40px;
+    overflow-x: hidden;
+}
+
+h1 {
+    color: #ff4d88;
+    font-size: 38px;
+}
+
+.buttons {
+    margin-top: 60px;
+    position: relative;
+    height: 200px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background-color: #ff4d88;
+    color: white;
+}
+
+#noBtn {
+    background-color: #999;
+    color: white;
+    position: absolute;
+}
+
+/* ❤️ Herz Animation */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 24px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* 🐾 Sticker Pop Animation */
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.cat-sticker {
+    width: 300px;
+    margin-top: 30px;
+    animation: popIn 0.8s ease-out;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sputzel 💖<br><br>
+Wanna be my valentine? 💌</h1>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">ja klaar 😌</button>
+    <button id="noBtn" onmouseover="moveNo()">nöö keen bock alda 😈</button>
+</div>
+
+<script>
+function sayYes() {
+    document.body.innerHTML = `
+        <div style="margin-top:50px;">
+            <h1 style="color:#ff4d88;">
+                I love you, I love you, I love you ❤️
+            </h1>
+
+            <p style="font-size:20px; max-width:700px; margin:40px auto; line-height:1.6;">
+                Nei würkli min engel i bi mega dankbar dich a minere siite z’haa und liebe dich vo ganzem herze! 
+                Ich freumich uf alles wo üsi zuekunft für üs bringt und fühl mich gehrt sonen tolle, unterstützende Fründ z‘ha 
+                wo mich so bedingigslos liebt und all mini Fehler akzeptiert. 
+                Ich liebe dich vo ganzem Herze! 💖
+            </p>
+
+            <p style="font-size:18px; margin-top:20px;">
+                <strong>PS: Auch happy valentinesday an stinkerfuaz 🐾💖</strong>
+            </p>
+
+            <img src="stinkerfuaz.png" class="cat-sticker">
+        </div>
+    `;
+
+    startHearts();
+}
+
+function moveNo() {
+    let button = document.getElementById("noBtn");
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 100);
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
